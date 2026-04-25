@@ -1,0 +1,63 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-image: linear-gradient(to right, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+    color: #222;
+    min-height: 100vh;
+}
+.container {
+    max-width: 550px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 6px 22px rgba(31, 22, 81, 0.16);
+}
+h1 {
+    color: #47368a;
+    margin-bottom: 20px;
+}
+#genre-select, button {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 7px;
+    border: 1px solid #aab4c8;
+    font-size: 15px;
+}
+button {
+    background-color: #764ba2;
+    color: #fff;
+    border: none;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+button:hover {
+    background: #667eea;
+}
+.song-card {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    padding: 12px 15px;
+    background: #f6f6fb;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(31, 22, 81, 0.09);
+    transition: box-shadow 0.15s;
+    gap: 16px;
+}
+.song-card:hover {
+    box-shadow: 0 4px 12px rgba(31, 22, 81, 0.16);
+}
+.song-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 7px;
+    margin-right: 12px;
+    object-fit: cover;
+}
+.song-card a {
+    margin-left: auto;
+    color: #47368a;
+    text-decoration: underline;
+}

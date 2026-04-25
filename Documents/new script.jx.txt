@@ -1,0 +1,151 @@
+// Store user data
+let userData = {
+    username: '',
+    age: 0,
+    trimester: 0,
+    lastNotification: new Date()
+};
+
+// Login form handler
+if (document.getElementById('loginForm')) {
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        userData.username = document.getElementById('username').value;
+        localStorage.setItem('userData', JSON.stringify(userData));
+        window.location.href = 'profile.html';
+    });
+}
+
+// Profile form handler
+if (document.getElementById('profileForm')) {
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        userData.age = document.getElementById('age').value;
+        userData.trimester = document.getElementById('trimester').value;
+        localStorage.setItem('userData', JSON.stringify(userData));
+        window.location.href = 'trimester-info.html';
+    });
+}
+
+// Trimester information data
+const trimesterInfo = {
+    1: {
+        developmentMilestones: {
+            title: "Development Milestones",
+            items: [
+                { text: 'Neural tube formation (brain & spine)', img: 'https://placehold.co/300x200/png?text=Neural+Development' },
+                { text: 'Heart begins beating', img: 'https://placehold.co/300x200/png?text=Heart+Development' },
+                { text: 'Facial features form', img: 'https://placehold.co/300x200/png?text=Facial+Features' }
+            ],
+            description: "The first trimester is a period of incredible development. The neural tube forms and closes, developing into your baby's brain and spinal cord. The heart begins beating around week 6, and all major organs start forming. Facial features like the eyes, nose, and ears take shape. By week 12, external genitalia begin developing, and the baby starts making spontaneous movements, though too slight to feel yet."
+        },
+        symptoms: {
+            title: "Common Symptoms",
+            items: [
+                { text: 'Morning sickness & nausea', img: 'https://placehold.co/300x200/png?text=Morning+Sickness' },
+                { text: 'Fatigue & mood changes', img: 'https://placehold.co/300x200/png?text=Fatigue' },
+                { text: 'Breast changes', img: 'https://placehold.co/300x200/png?text=Changes' }
+            ],
+            description: "Early pregnancy symptoms vary greatly among women. Morning sickness affects about 70-80% of pregnant women and can occur at any time of day. Fatigue is common as your body works to support the developing pregnancy. Breast tenderness and enlargement occur due to hormonal changes. You might experience mood swings, food aversions, and increased urination. These symptoms typically peak around weeks 8-11."
+        },
+        prenatalCare: {
+            title: "Prenatal Care",
+            items: [
+                { text: 'First prenatal checkup', img: 'https://placehold.co/300x200/png?text=Checkup' },
+                { text: 'Genetic screening', img: 'https://placehold.co/300x200/png?text=Screening' },
+                { text: 'Nutrition planning', img: 'https://placehold.co/300x200/png?text=Nutrition' }
+            ],
+            description: "Early prenatal care is crucial for a healthy pregnancy. Your first appointment typically occurs between weeks 8-10, including a complete medical history, blood tests, and possibly an ultrasound. Genetic screening options are discussed and scheduled. Your healthcare provider will recommend prenatal vitamins, especially folic acid, and discuss proper nutrition. Regular monthly check-ups begin to monitor your health and the baby's development."
+        },
+        healthConcerns: {
+            title: "Health Concerns",
+            items: [
+                { text: 'Miscarriage risk', img: 'https://placehold.co/300x200/png?text=Health+Risks' },
+                { text: 'Ectopic pregnancy', img: 'https://placehold.co/300x200/png?text=Complications' },
+                { text: 'Infections', img: 'https://placehold.co/300x200/png?text=Infections' }
+            ],
+            description: "The first trimester carries the highest risk of miscarriage, which decreases significantly after week 12. Watch for warning signs like severe cramping or bleeding. Ectopic pregnancy, though rare, requires immediate medical attention. Avoid substances that could harm development, including alcohol, tobacco, and certain medications. Stay vigilant about food safety to prevent infections like listeria and toxoplasmosis."
+        },
+        lifestyleAdjustments: {
+            title: "Lifestyle Changes",
+            items: [
+                { text: 'Exercise modifications', img: 'https://placehold.co/300x200/png?text=Exercise' },
+                { text: 'Diet changes', img: 'https://placehold.co/300x200/png?text=Diet' },
+                { text: 'Sleep habits', img: 'https://placehold.co/300x200/png?text=Sleep' }
+            ],
+            description: "Adapt your lifestyle to support a healthy pregnancy. Continue moderate exercise if you were active before, but avoid high-impact activities. Modify your diet to include more protein, folate, and iron-rich foods. You may need more rest - listen to your body and take naps when needed. Stay hydrated and eat small, frequent meals to manage nausea. Avoid hot tubs and saunas, and limit caffeine intake."
+        }
+    }
+    // Add similar detailed information for trimesters 2 and 3
+};
+
+// Display trimester information
+if (document.getElementById('trimesterContent')) {
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+    const trimester = userData.trimester;
+    const info = trimesterInfo[trimester];
+    
+    if (info) {
+        const content = `
+            <div class="info-grid">
+                ${Object.entries(info).map(([key, section]) => `
+                    <div class="info-card" onclick="showModal(\`${section.title}\`, \`${section.description}\`)">
+                        <h3>${section.title}</h3>
+                        <div class="card-content">
+                            ${section.items.map(item => `
+                                <div class="info-item">
+                                    <img src="${item.img}" alt="${item.text}">
+                                    <p>${item.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            <div id="infoModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button" onclick="closeModal()">&times;</span>
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                </div>
+            </div>
+            <div class="notification">
+                <p>Weekly Reminder: Remember to schedule your next checkup!</p>
+            </div>
+        `;
+        document.getElementById('trimesterContent').innerHTML = content;
+
+        // Modal functionality
+        window.showModal = function(title, description) {
+            const modal = document.getElementById('infoModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDescription').textContent = description;
+            modal.style.display = 'block';
+        };
+
+        window.closeModal = function() {
+            document.getElementById('infoModal').style.display = 'none';
+        };
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    }
+}
+
+// Weekly notification check
+setInterval(() => {
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+    const lastNotification = new Date(userData.lastNotification);
+    const now = new Date();
+    
+    if (now - lastNotification >= 7 * 24 * 60 * 60 * 1000) {
+        alert('Weekly Reminder: Time for your pregnancy checkup!');
+        userData.lastNotification = now;
+        localStorage.setItem('userData', JSON.stringify(userData));
+    }
+}, 3600000);

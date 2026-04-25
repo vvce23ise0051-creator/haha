@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Music Recommendation System</h1>
+        <label for="genre-select">Select Genre:</label>
+        <select id="genre-select">
+            {% for genre in genres %}
+            <option value="{{ genre }}">{{ genre }}</option>
+            {% endfor %}
+        </select>
+        <button id="rec-btn">Recommend</button>
+        <h2>Recommended Songs</h2>
+        <div id="recommendations"></div>
+    </div>
+
+    <script>
+    document.getElementById('rec-btn').onclick = function() {
+        const genre = document.getElementById("genre-select").value;
+        fetch('/recommend', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ genre })
+        })
+        .then(res => res.json())
+        .then(data => {
+            const recDiv = document.getElementById("recommendations");
+            recDiv.innerHTML = '';
+            data.forEach((song) => {
+                recDiv.innerHTML += `
+                    <div class="song-card">
+                        <img src="${song.album_cover_url}" alt="cover" onerror="this.src='https://dummyimage.com/60x60/cccccc/000000&text=No+Image';">
+                        <span><strong>${song.title}</strong> by ${song.artist}</span>
+                        ${song.spotify_url ? `<a href="${song.spotify_url}" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>` : ''}
+                        <!-- Uncomment below for small embedded Spotify player for each song -->
+                        <!--
+                        ${song.spotify_url ? `<iframe src="https://open.spotify.com/embed/track/${song.spotify_url.split('/').slice(-1)[0].split('?')[0]}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>` : ''}
+                        -->
+                    </div>
+                `;
+            });
+        });
+    };
+    </script>
+</body>
+</html>

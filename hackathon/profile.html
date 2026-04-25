@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamta Marg - Profile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Profile</h1>
+        <form id="profileForm" onsubmit="return handleProfile(event)">
+            <input type="number" id="age" placeholder="Your Age" required min="15" max="50">
+            <select id="trimester" required>
+                <option value="">Select Trimester</option>
+                <option value="1">First Trimester</option>
+                <option value="2">Second Trimester</option>
+                <option value="3">Third Trimester</option>
+            </select>
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

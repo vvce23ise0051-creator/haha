@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Mamta Marg - Trimester Information</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="info-section">
+            <div class="logo-container">
+                <img src="5s.jpg" alt="Mamta Marg Logo" class="logo">
+            </div>
+            <h1>Your Pregnancy Guide</h1>
+            <h2>Personalized care recommendations</h2>
+            <div id="trimesterContent"></div>
+        </div>
+    </div>
+</body>
+</html>
